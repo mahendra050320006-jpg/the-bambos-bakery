@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Bambo's Bakery & Café</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div id="loading-screen"><div class="spinner"></div></div>
+    <nav class="navbar">
+        <a href="#" class="nav-logo">The Bambo's</a>
+        <ul class="nav-links">
+            <li><a href="#home" class="active">Home</a></li>
+            <li><a href="#about">Our Identity</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#special">Mystery Reveal</a></li>
+            <li><a href="#contact">Find Us</a></li>
+            <li><a href="manage.html"><i class="fa-solid fa-sliders"></i> Console</a></li>
+        </ul>
+        <div class="cart-icon-container" onclick="toggleCart(true)">
+            <i class="fa-solid fa-bag-shopping fa-xl" style="color:var(--warm-yellow)"></i>
+            <span class="cart-count" id="global-cart-counter">0</span>
+        </div>
+    </nav>
+    <header class="hero" id="home">
+        <div class="hero-slider-container" id="hero-slideshow-anchor"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-tagline">Where Every Bite Feels Like Happiness.</h1>
+            <div class="hero-buttons">
+                <a href="#menu" class="btn-premium btn-primary">View Menu</a>
+                <a href="#special" class="btn-premium btn-secondary">The Secret Reveal</a>
+            </div>
+        </div>
+    </header>
+    <section class="section-padding reveal-on-scroll" id="about">
+        <div class="about-grid">
+            <div class="about-text">
+                <h3>Our Identity</h3>
+                <p>Welcome to Gurugram's premium lifestyle dessert boutique. At The Bambo's Bakery & Café, we curate luxury confectionery items for a generation that demands culinary honesty without compromising architectural aesthetic value.</p>
+                <div class="about-features">
+                    <div class="feature-pill"><span>Egg Free</span></div>
+                    <div class="feature-pill"><span>FSSAI Approved</span></div>
+                    <div class="feature-pill"><span>No Preservatives</span></div>
+                    <div class="feature-pill"><span>Palm Oil Free</span></div>
+                    <div class="feature-pill"><span>Refined Oil Free</span></div>
+                    <div class="feature-pill"><span>Freshly Crafted</span></div>
+                </div>
+            </div>
+            <div class="about-image-showcase" style="border-radius:20px;height:100%;min-height:350px;background:#1f1f1f;border:1px solid rgba(244,196,48,0.2);display:flex;align-items:center;justify-content:center;color:var(--warm-yellow)"><i class="fa-solid fa-utensils fa-2xl"></i></div>
+        </div>
+    </section>
+    <section class="section-padding reveal-on-scroll" id="menu">
+        <h2 class="heading-l">Explore Our Masterpieces</h2>
+        <div class="menu-tabs">
+            <button class="tab-btn active" onclick="filterCategory('all')">All Delicacies</button>
+            <button class="tab-btn" onclick="filterCategory('coffee')">Coffee</button>
+            <button class="tab-btn" onclick="filterCategory('donuts')">Donuts</button>
+        </div>
+        <div class="menu-container" id="menu-cards-injection-target"></div>
+    </section>
+    <section class="section-padding reveal-on-scroll weekly-special" id="special">
+        <h2 class="heading-l">Vault Secret Reveal</h2>
+        <div class="special-wrapper" id="weekly-special-runtime-wrapper"></div>
+    </section>
+    <section class="section-padding reveal-on-scroll" id="contact">
+        <div class="contact-grid">
+            <div class="contact-info-panel">
+                <div class="info-block"><h4>The Destination</h4><p id="ctx-display-address">Gurugram, India</p></div>
+                <div class="info-block"><h4>Direct Inquiries</h4><p><a href="tel:+919599282550" id="ctx-display-phone">+91 95992 82550</a></p><p><a href="#" id="ctx-display-email">hello@thebambos.com</a></p></div>
+                <div class="info-block"><h4>Hours of Operation</h4><p>Monday - Sunday: 11:00 AM - 11:00 PM</p></div>
+                <div class="info-block"><h4>Social Footprint</h4><div class="social-links"><a href="https://www.instagram.com/chatkaraa_on_wheels" target="_blank" class="social-icon" id="ctx-display-instagram"><i class="fa-brands fa-instagram fa-lg"></i></a></div></div>
+            </div>
+            <div class="contact-map-panel"><div class="map-wrapper"><iframe src="http://googleusercontent.com/maps.google.com/2" allowfullscreen="" loading="lazy"></iframe></div></div>
+        </div>
+    </section>
+    <div class="cart-overlay" id="cart-screen-overlay" onclick="toggleCart(false)"></div>
+    <aside class="cart-drawer" id="cart-drawer-element">
+        <div class="cart-header"><h3>Your Selection</h3><button class="close-cart" onclick="toggleCart(false)">×</button></div>
+        <div class="cart-items-container" id="cart-items-injected-target"></div>
+        <div class="cart-footer">
+            <div class="summary-row"><span>Subtotal</span><span class="summary-total" id="cart-calculated-total-display">₹0</span></div>
+            <div class="cart-checkout-form">
+                <input type="text" id="cust-delivery-name" class="cart-input" placeholder="Your Name" required>
+                <input type="tel" id="cust-delivery-phone" class="cart-input" placeholder="Phone Number" required>
+                <input type="text" id="cust-delivery-address" class="cart-input" placeholder="Complete Delivery/Pickup Address" required>
+                <select id="cust-fulfillment-method" class="cart-input"><option value="Delivery">Home Delivery</option><option value="Pickup">Self-Pickup</option></select>
+                <button class="btn-checkout" onclick="executeWhatsAppCheckout()">Place Order on WhatsApp</button>
+            </div>
+        </div>
+    </aside>
+    <div class="floating-actions">
+        <a href="#" class="float-btn float-top" id="back-to-top-anchor"><i class="fa-solid fa-arrow-up"></i></a>
+        <a href="https://wa.me/919599282550" target="_blank" class="float-btn float-whatsapp" id="floating-whatsapp-action"><i class="fa-brands fa-whatsapp"></i></a>
+    </div>
+    <footer><p>© 2026 The Bambo's Bakery & Café. All Rights Reserved.</p></footer>
+    <script src="script.js"></script>
+</body>
+</html>

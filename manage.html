@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Console | The Bambo's</title>
+    <link class="sheet" rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="admin-body">
+    <nav class="navbar sticky"><a href="index.html" class="nav-logo">The Bambo's Console</a></nav>
+    <main class="admin-container">
+        <h2 class="heading-l" style="text-align:left;margin-bottom:40px">Boutique Configuration Engine</h2>
+        <div class="admin-grid">
+            <div class="admin-box-column" style="display:flex;flex-direction:column;gap:30px">
+                <section class="admin-box">
+                    <h3>Operational Metadata</h3>
+                    <form class="admin-form" id="admin-metadata-form" onsubmit="saveMetadataChanges(event)">
+                        <div class="form-group"><label>Email Address</label><input type="email" id="meta-input-email" class="admin-select" required></div>
+                        <div class="form-group"><label>WhatsApp Number</label><input type="text" id="meta-input-phone" class="admin-select" required></div>
+                        <button type="submit" class="btn-action">Commit Metadata Changes</button>
+                    </form>
+                </section>
+                <section class="admin-box">
+                    <h3>Mystery Spotlight Settings</h3>
+                    <form class="admin-form" id="admin-spotlight-form" onsubmit="saveSpotlightChanges(event)">
+                        <div class="form-group"><label>Title Override (Optional)</label><input type="text" id="spot-input-name" class="admin-select" placeholder="Empty for Cinematic Effect"></div>
+                        <div class="form-group"><label>Price Override (Optional)</label><input type="number" id="spot-input-price" class="admin-select" placeholder="Empty to Hide Price"></div>
+                        <div class="form-group"><label>Teaser Image Path</label><input type="text" id="spot-input-img" class="admin-select" required placeholder="images/filename.jpg"></div>
+                        <div class="form-group"><label>Cinematic Description Copy</label><textarea id="spot-input-desc" class="admin-textarea" rows="3" required></textarea></div>
+                        <div class="form-group"><label>Reveal Target Date</label><input type="datetime-local" id="spot-input-countdown" class="admin-select" required></div>
+                        <button type="submit" class="btn-action">Publish Mystery Spotlight</button>
+                    </form>
+                </section>
+            </div>
+            <div class="admin-box-column">
+                <section class="admin-box">
+                    <h3>Inventory Catalog Mutation Registry</h3>
+                    <form class="admin-form" id="admin-inventory-form" onsubmit="saveInventoryItem(event)" style="margin-bottom:40px;padding-bottom:30px;border-bottom:1px dashed rgba(255,255,255,0.1)">
+                        <input type="hidden" id="inv-input-id">
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:15px">
+                            <div class="form-group"><label>Dish Name</label><input type="text" id="inv-input-name" class="admin-select" required></div>
+                            <div class="form-group"><label>Category</label><select id="inv-input-category" class="admin-select"><option value="coffee">Coffee</option><option value="donuts">Donuts</option></select></div>
+                        </div>
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:15px">
+                            <div class="form-group"><label>Price (INR)</label><input type="number" id="inv-input-price" class="admin-select" required></div>
+                            <div class="form-group"><label>Asset Path Link</label><input type="text" id="inv-input-img" class="admin-select" required></div>
+                        </div>
+                        <div class="form-group"><label>Description Text</label><textarea id="inv-input-desc" class="admin-textarea" rows="2" required></textarea></div>
+                        <div style="display:flex;gap:15px"><button type="submit" class="btn-action" style="flex-grow:1" id="inv-submit-btn">Register Masterpiece</button><button type="button" class="btn-action" style="background:#444;color:#fff;display:none" id="inv-cancel-btn" onclick="resetInventoryForm()">Abort</button></div>
+                    </form>
+                    <h3>Active Catalog Grid Representation</h3>
+                    <div class="admin-items-list" id="admin-catalog-render-sink" style="margin-top:20px"></div>
+                </section>
+            </div>
+        </div>
+    </main>
+    <script src="script.js"></script>
+    <script>document.addEventListener("DOMContentLoaded",()=>{renderAdminCatalog();hydrateAdminFormFields()});</script>
+</body>
+</html>
